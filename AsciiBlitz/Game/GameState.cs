@@ -6,6 +6,7 @@ using AsciiBlitz.Core.Objects;
 using AsciiBlitz.Core.Services;
 using AsciiBlitz.Core.Types;
 using AsciiBlitz.Game.Map;
+using AsciiBlitz.Game.Objects;
 using AsciiBlitz.Game.Objects.ParticleSystems;
 using AsciiBlitz.Game.Objects.Tank;
 using AsciiBlitz.Game.Objects.Tank.Controllers;
@@ -20,7 +21,7 @@ public interface IGameState {
   MazeGenerationOptions? InitialMazeOptions { get; set; } 
   MazeGenerationOptions? CurrentMazeOptions { get; set; } 
   
-  T SpawnUnit<T>() where T : UnitObject, new();
+  T SpawnUnit<T>() where T : GameUnit, new();
   T SpawnPartSys<T>() where T : TankExplosionPSystem, new(); // TODO: implement on abstract class. currently added BigExplosionPSys  just for test.
   IGameMap GetMap();
   Tank Player { get; }
@@ -91,7 +92,7 @@ public class GameState : IGameState {
     _map = map;
   }
 
-  public T SpawnUnit<T>() where T : UnitObject, new() {
+  public T SpawnUnit<T>() where T : GameUnit, new() {
     var unit = SpawnObject<T>(GameMap.LayerObjectsId);
     unit.GameState = this;
     

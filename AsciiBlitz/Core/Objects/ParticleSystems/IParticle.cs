@@ -2,7 +2,7 @@
 
 namespace AsciiBlitz.Core.Objects.ParticleSystems;
 
-public interface IParticle {
+public interface IParticle : IUpdatable {
   bool IsAlive { get; }
   char Symbol { get; }
   int Color { get; }

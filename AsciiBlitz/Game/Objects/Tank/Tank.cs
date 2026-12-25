@@ -25,7 +25,7 @@ public class TankAttrs {
   public readonly float WeaponReloadTime = 1f;
 }
 
-public class Tank : UnitObject, ICollidable, IDamageable {
+public class Tank : GameUnit, ICollidable, IDamageable {
   public ITankController? Controller { get; set; }
   
   public override Sprite Sprite => SpriteRepo.Get<TankSprite>();

@@ -1,5 +1,4 @@
 ﻿using AsciiBlitz.Core.Types;
-using AsciiBlitz.Game;
 
 namespace AsciiBlitz.Core.Objects;
 
@@ -9,10 +8,4 @@ public abstract class UnitObject : GameObject {
   public RectFloat Bounds => new(Pos.X, Pos.Y, Size.X, Size.Y);
   public Direction Dir = Direction.Right;
   public virtual bool BlocksMovement => true;
-  private IGameState? _gameState;
-
-  public IGameState GameState {
-    get => _gameState ?? throw new NullReferenceException($"Game state is not set for object {this}");
-    set => _gameState = value;
-  }
 }

@@ -1,7 +1,6 @@
 ﻿using AsciiBlitz.Core.Map.Layers;
 using AsciiBlitz.Core.Objects;
 using AsciiBlitz.Core.Types;
-using AsciiBlitz.Game.Tiles;
 
 namespace AsciiBlitz.Core.Map;
 
@@ -94,8 +93,8 @@ public class GameMap : IGameMap {
   public bool IsVisionTransparent(Vec2Int pos) {
     TileLayer layer = GetLayer<TileLayer>(LayerSolidsId);
     
-    if (layer.TryGetTileAt(pos, out var tile)) {
-      return tile is not WallTile && tile is not WeakWallTile;
+    if (layer.TryGetTileAt(pos, out var tile) && tile != null) {
+      return !tile.BlocksVision;
     }
 
     return true;

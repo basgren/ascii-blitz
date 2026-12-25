@@ -6,7 +6,7 @@ using AsciiBlitz.Core.Types;
 
 namespace AsciiBlitz.Game.Objects;
 
-public class Projectile : UnitObject, ICollidable, IDamager {
+public class Projectile : GameUnit, ICollidable, IDamager {
   public Vec2 Speed = Vec2.Zero;
   public float MaxTravelDistance = 5f;
   public IDamagerComponent Damager { get; } = new BaseDamagerComponent(1f);

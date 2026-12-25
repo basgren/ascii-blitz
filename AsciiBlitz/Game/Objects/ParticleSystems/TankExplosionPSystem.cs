@@ -43,7 +43,7 @@ public class TankExplosionPSystem : ParticleSystem {
   }
 }
 
-public class TankExplosionParticle(Vec2 pos, Vec2 velocity, char initChar) : IParticle, IUpdatable {
+public class TankExplosionParticle(Vec2 pos, Vec2 velocity, char initChar) : IParticle {
   public Vec2 Pos => _pos;
   private readonly float _lifetime = 1f;
   private float _elapsed;

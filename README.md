@@ -1,77 +1,53 @@
-# AsciiBlitz (A Simple Tank Combat Game)
+# ASCII Blitz
 
-This is an educational, console-based tank combat game written in C#. The goal is to explore the
-fundamentals of game architecture, including rendering, game loops, and user interaction, all
-within a text-based terminal environment.
+A tank game that runs in a terminal. It is my diploma project for a C# course: I wanted to find out how a game engine
+works inside, so it uses no ready-made engine or libraries, only .NET and the console.
 
-![AsciiBlitz Gameplay](Docs/Images/game-screen.png)
+![A green tank fires at a red one across a map with grass, a river and a bridge](Docs/Images/game-screen.png)
 
-## 🎓 Purpose & Key Features
+Destroy all enemy tanks to get to the next level, where the map is bigger. Enemies wander around the maze and shoot as
+soon as they see you in front of them. Some walls can be shot down, the solid ones cannot.
 
-This project was created as a learning tool to explore how game engines are structured. By staying
-within a simple text-based console, we can focus on the core systems without the overhead of
-complex graphics.
+## Run
 
-It's not a production-grade game, but it's a solid foundation for experimenting with game
-structure. Key features include:
-
-- **Simple Tank Combat:** Classic arcade-style gameplay.
-- **Procedural Maps:** Simple procedural generation for varied level layouts.
-- **Screen Panning:** The camera follows the player, allowing for maps larger than the screen.
-- **Console Rendering:** Optimized, diff-based rendering with 256-color support.
-- **Classic Game Loop:** A fixed-timestep loop for consistent game speed.
-- **Clean Architecture:** A clear separation between the reusable game engine (`Core`) and the 
-    game-specific logic (`Game`).
-- **Modular Design:** Uses services, state machines, and other clean patterns.
-- **Simple AI:** Basic AI behaviors for enemy tanks.
-
-## ⚙ Requirements
-
-- **[.NET 9.0 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)**
-- A compatible terminal. The game uses 256 colors and modern ANSI escape codes for its visuals,
-  so a modern terminal is required.
-  - **Windows**: **[Windows Terminal](https://aka.ms/terminal)** is recommended.
-    The legacy Windows Console Host (the default terminal for shells like `cmd.exe` and `PowerShell`)
-    is not supported due to its limited color and ANSI code support.
-  - **Linux/macOS**: Any xterm-compatible terminal should work.
-
-## ▶ How to Run
-
-1. **Clone the repository**
-2. **Build and run the project:**
-   ```bash
-   dotnet run --project AsciiBlitz
-   ```
-
-Alternatively, you can build the project first and then run the executable:
+You need the [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) and a terminal with 256 colors, at
+least 120×30 characters. On Linux and macOS any xterm-compatible one should work. On Windows use
+[Windows Terminal](https://aka.ms/terminal): the old console window and the consoles built into some IDEs do not draw the
+game correctly.
 
 ```bash
-dotnet build
-.\AsciiBlitz\bin\Debug\net9.0\AsciiBlitz.exe
+git clone https://github.com/basgren/ascii-blitz.git
+cd ascii-blitz
+dotnet run --project AsciiBlitz
 ```
 
-**Important for Windows users**: Make sure to run the game within a modern terminal
-  application like **Windows Terminal**. Running it in the legacy Windows Console Host
-  or the built-in console of some IDEs may cause rendering issues.
+Do not resize the window during the game.
 
-## 🏗 Project Structure
+## Controls
 
-The project is organized into two main folders:
+| Key     | Action                    |
+| ------- | ------------------------- |
+| `↑` `↓` | Move forward and backward |
+| `←` `→` | Turn                      |
+| `Space` | Fire                      |
+| `Esc`   | Back to the menu          |
 
-- **`Core`**: This directory contains the game engine's fundamental systems, such as:
-  - **Rendering**: A diff-based console renderer.
-  - **Game Loop**: A classic game loop with timing control.
-  - **Input**: A system for handling user input.
-  - **Collision**: A simple collision detection system.
-  - **State Machine**: A basic state machine for managing game states.
+The menu also has a map generator: change the size and the seed of a map, look around it and play it.
 
-- **`Game`**: This directory contains the game-specific logic, including:
-  - **Rooms**: Manages game screens (e.g., main menu, gameplay). Each "Room" is a self-contained
-      state with its own update loop and rendering logic.
-  - **Game Objects**: Player, enemies, and other entities in the game.
-  - **Map**: The game world loader and generator.
+## How it works
 
-## 🤝 Contributing
+`Core` is a small engine: the loop, the input, the rendering, maps and collisions. `Game` is the tanks, the tiles, the
+map generator and the screens.
 
-Contributions are welcome! Since this is an educational project, the focus is on learning
-and experimenting. Feel free to open an issue to discuss bugs or new features.
+- **Rendering.** The frame is drawn into a buffer and compared with the previous one. Only the rows that have changed go
+  to the console, and a color code is written only where the color changes. This is what keeps the picture from
+  flickering at about 60 frames per second.
+- **Maps.** A maze is generated from a seed, so the same seed always gives the same map. The camera follows the player
+  over maps that do not fit on the screen.
+- **Objects.** Moving, shooting and taking damage of a tank are separate state machines. The player and the enemies are
+  the same tank with different controllers.
+- **Details.** Wind in the grass, moving water, tracks behind the tanks and explosions made of particles.
+
+## License
+
+[MIT](LICENSE)
